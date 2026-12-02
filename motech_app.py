@@ -1678,7 +1678,7 @@ with st.expander(f"🔥 Ofertas Destacadas & Oportunidades ({len(deals_df)})",ex
         st.info("No se encontraron diferencias de precio entre dos o más proveedores para la selección actual.")
     else:
         cols=st.columns(3)
-        for idx,(sku,row) in enumerate(deals_df.head(6).iterrows()):
+        for idx,(sku,row) in enumerate(deals_df.iterrows()):
             with cols[idx%3]:
                 desc=html.escape(str(row["Descripcion"]))
                 sku_safe=html.escape(str(row["SKU"]))
